@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>projeto</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+   <style>
+    .algo{
+      margin: 0;
+      padding: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 1s ease-in-out;
+      height: 100vh;
+      font-family: 'Times New Roman', Times, serif;
+      color: rgb(255, 255, 255);
+    }
+
+    
+
+    .navbar-custom {
+      background-color: transparent;
+      padding: 30px 0;
+      z-index: 1000;
+      position: relative;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .nav-left a,
+    .right-buttons span {
+      color: #8b0000 !important;
+      font-weight: 500;
+      margin-right: 15px;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .nav-left a:hover {
+      text-decoration: underline;
+    }
+
+    .logo-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-logo svg,
+    .menu-logo object {
+      height: 40px;
+      width: auto;
+      fill: #8b0000;
+    }
+
+    .search-icon {
+      font-size: 1.3rem;
+      margin-left: 10px;
+      color: #8b0000;
+      cursor: pointer;
+    }
+
+    .right-buttons span {
+      margin-left: 15px;
+      color: #8b0000;
+      font-size: 18px;
+    }
+
+    .container-fluid {
+      position: relative;
+    }
+
+    /* Indicadores manuais — barra vermelha, fina e larga no canto direito */
+    .carousel-indicators {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 10px;
+      z-index: 1001;
+    }
+
+    .carousel-indicators span {
+      display: inline-block;
+      width: 50px;         /* Largura maior */
+      height: 4px;         /* Fina */
+      background-color: rgba(139, 0, 0, 0.4);
+      cursor: pointer;
+      transition: opacity 0.3s, background-color 0.3s;
+      border-radius: 2px;
+    }
+
+    .carousel-indicators span.active {
+      background-color: #8b0000;
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .logo-center {
+        position: static;
+        transform: none;
+        margin: auto;
+      }
+
+      .nav-left,
+      .right-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+   
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+      <!-- Lado esquerdo: links -->
+      <div class="nav-left d-flex align-items-center">
+        <a class="nav-link" href="#">Item</a>
+        <a class="nav-link" href="#">About</a>
+        <a class="nav-link" href="#">Gallery</a>
+        <a class="nav-link" href="#">Journal</a>
+        <a class="nav-link" href="#">News</a>
+        <a class="nav-link" href="#">Press</a>
+      </div>
+
+      <!-- Logo central em SVG -->
+      <div class="logo-center menu-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-stars" viewBox="0 0 16 16">
+        <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/>
+        </svg>
+       
+      </div>
+
+      <!-- Lado direito: botões -->
+      <div class="right-buttons d-flex align-items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#8b0000" class="bi bi-search" viewBox="0 0 16 16">
+        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+        </svg>
+        <span>Login</span>
+        <span>Wishlist(0)</span>
+        <span>Cart(0)</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#8b0000" class="bi bi-bag" viewBox="0 0 16 16">
+        <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+        </svg>
+     
+      </div>
+
+    </div>
+  </nav>
+
+  <div id="carouselExampleInterval" class="carousel z-n1 carousel-fade vh-100 vw-100 position-absolute" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner w-100 h-100">
+    <div class="carousel-item active" data-bs-interval="1000">
+      <img src="https://i.pinimg.com/1200x/c2/1a/74/c21a7430fb5c1953f103dd95cb5bb54c.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item" data-bs-interval="1000">
+      <img src="https://i.pinimg.com/1200x/f5/8e/18/f58e18e0dc97b4a85c824715109a1225.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://i.pinimg.com/736x/fd/a7/7c/fda77c35da09c632be6701f79b574898.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<div class="container-fluid" style="margin-top: 100vh; padding-top: 50px;">
+  <div class="row">
+   
+    <!-- Coluna com VERMILLION na vertical -->
+    <div class="col-md-1 d-flex justify-content-center align-items-start">
+      <div style="writing-mode: vertical-rl; text-orientation: mixed; font-weight: Raleway; font-size: 200px; color: #8b0000;">
+        VERMILLION
+      </div>
+    </div>
+   
+
+    <!-- Produtos -->
+    <div class="col-md-11">
+      <div class="row">
+        <div class="col-12 text-center mb-4">
+          <h2 class="text-dark">Coleção KALENDAE</h2>
+        </div>
+
+        <!-- Produto 1 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/97/21/ce/9721ce49dffa8751ad9fd275a5ecb8a6.jpg" alt="Gold Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Estelar<br><span class="fw-normal">R$150,00</span></p>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/ae/2d/2f/ae2d2f5a260f88dbe1cbe6a7df76ff38.jpg" alt="Silver Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Katharine<br><span class="fw-normal">R$290,00</span></p>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/bf/30/e1/bf30e152abf70db36055411609e71d1d.jpg" alt="Gold Necklace" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Bracelete LARA<br><span class="fw-normal">R$80,00</span></p>
+        </div>
+
+        <!-- Produto 5-->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/b1/b9/14/b1b914cd07597847aef5cc79dad63dda.jpg" alt="Gold Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Maresia<br><span class="fw-normal">R$100,00</span></p>
+        </div>
+
+        <!-- Produto 6-->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/e1/df/27/e1df27e844b53d5923b899f5cdfd01f9.jpg" alt="Silver Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Úrsula<br><span class="fw-normal">R$350,00</span></p>
+        </div>
+
+        <!-- Produto 7 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/b5/47/c5/b547c5ebb37b199e05c9b4255e20f216.jpg" alt="Gold Necklace" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Maria Alice<br><span class="fw-normal">R$190,00</span></p>
+        </div>
+
+        <!-- Produto 8 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/7c/3e/76/7c3e763aa804ce273dc0cab942905d7f.jpg" alt="Gold Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Brincos Luciana<br><span class="fw-normal">R$100,00</span></p>
+        </div>
+
+        <!-- Produto 9 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/bf/e4/68/bfe4685468ea55e161df2db6fceaf4cf.jpg" alt="Silver Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Brincos Maria Rita<br><span class="fw-normal">R$90,00</span></p>
+        </div>
+
+        <!-- Produto 10 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/d6/8c/4e/d68c4e7d1ff3cf01dc9b84c235f7944a.jpg" alt="Gold Necklace" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Rélogio Emily <br><span class="fw-normal">R$300,00</span></p>
+        </div>
+     
+        <!-- Produto 11 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/f7/1b/60/f71b60f33ce15195189e2ef826e124d5.jpg" alt="Gold Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Brincos Julia<br><span class="fw-normal">R$230,00</span></p>
+        </div>
+
+        <!-- Produto 12 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/fd/cf/78/fdcf781a99ca0d27aa0bdaf1eacc5719.jpg" alt="Silver Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Colar Ana<br><span class="fw-normal">R$200,00</span></p>
+        </div>
+
+        <!-- Produto 13 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/cf/bf/d7/cfbfd718257a93fa91bceae38be2dbd0.jpg" alt="Gold Necklace" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Bracelete Clara<br><span class="fw-normal">R$130,00</span></p>
+        </div>
+
+        <!-- Produto 14 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/736x/b6/32/e3/b632e304511fbb626aed1aaeff532c9a.jpg" alt="Gold Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Rélogio Rhana<br><span class="fw-normal">R$200,00</span></p>
+        </div>
+
+        <!-- Produto 15 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/54/a8/b2/54a8b24b6b710964e3ce56a975191e1a.jpg" alt="Silver Ring" class="img-fluid">
+          <p class="text-dark fw-bold mt-2"><B>Brincos Evelyn</B><br><span class="fw-normal">R$300,00</span></p>
+        </div>
+
+        <!-- Produto 16 -->
+        <div class="col-md-4 text-center mb-4">
+          <img src="https://i.pinimg.com/1200x/59/e4/6b/59e46b95d9d75c5bb445ebd898ea756d.jpg" alt="Gold Necklace" class="img-fluid">
+          <p class="text-dark fw-bold mt-2">Bracelete Rita<br><span class="fw-normal">R$100,00</span></p>
+        </div>
+    </div>
+</div>
+    </div>
+    <!--roda pé-->
+      <footer style="background-color: #8b0000; padding: 40px 20px; font-family: 'Arial', sans-serif; font-size: 14px; color: #ffffff;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto;">
+   
+    <!-- Nossa Empresa -->
+    <div style="flex: 1 1 200px; margin-bottom: 20px;">
+      <h4 style="font-weight: bold; margin-bottom: 10px;">Nossa Empresa</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li>Sobre a VERMILLION</li>
+        <li>Sustentabilidade</li>
+        <li>Trabalhe conosco</li>
+        <li>Relação com investidores</li>
+        <li>Blog</li>
+        <li>Canal de Denúncias</li>
+        <li>Igualdade salarial</li>
+      </ul>
+    </div>
+
+    <!-- Atendimento -->
+    <div style="flex: 1 1 200px; margin-bottom: 20px;">
+      <h4 style="font-weight: bold; margin-bottom: 10px;">Atendimento</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li>Central de Atendimento</li>
+        <li>Acompanhe o seu pedido</li>
+        <li>Whatsapp</li>
+        <li>Horário de Atendimento</li>
+        <li>Vendas Corporativas</li>
+        <li>Marketplaces e Parcerias</li>
+      </ul>
+    </div>
+
+    <!-- Informações -->
+    <div style="flex: 1 1 200px; margin-bottom: 20px;">
+      <h4 style="font-weight: bold; margin-bottom: 10px;">Informações</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li>Política de garantia</li>
+        <li>Política de Troca</li>
+        <li>Política de consertos</li>
+        <li>Aviso externo de privacidade</li>
+        <li>Formas de Pagamento</li>
+        <li>Regulamento GiftBack</li>
+        <li>Cartão Presente</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div style="flex: 1 1 300px; margin-bottom: 20px;">
+      <h4 style="font-weight: bold; margin-bottom: 10px;">Acompanhe nossas novidades</h4>
+      <p>Cadastre seu e-mail para receber informações exclusivas</p>
+      <form style="display: flex; margin-top: 10px;">
+        <input type="email" placeholder="E-MAIL" style="flex: 1; padding: 10px; border: 1px solid #ccc;">
+        <button type="submit" style="background-color: #000; color: #fff; border: none; padding: 10px 20px; margin-left: 5px;">CADASTRAR</button>
+      </form>
+      <p style="font-size: 11px; margin-top: 10px;">
+        Tendo analisado e compreendido a <a href="#" style="color: #f28b82;">Política de Privacidade</a>, declaro ter mais de 18 anos de idade e aceito receber comunicados de marketing da Vivara e Life by Vivara.
+      </p>
+    </div>
+  </div>
+
+  <div style="text-align: center; padding-top: 30px; font-size: 13px;">
+    <p>Redes Sociais</p>
+  </div>
+</footer>
+
+
+  </div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
